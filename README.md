@@ -1,135 +1,413 @@
-<div align="center">
-  <br />
-    <a href="https://www.youtube.com/watch?v=iYOz165wGkQ" target="_blank">
-      <img src="public/readme/hero.webp" alt="Project Banner">
-    </a>
-  <br />
+# 🤖 AI Resume Analyzer
 
-  <div>
-    <img alt="Static Badge" src="https://img.shields.io/badge/React-4c84f3?style=for-the-badge&logo=react&logoColor=white">
-        <img src="https://img.shields.io/badge/-Tailwind-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" />
-        <img src="https://img.shields.io/badge/-TypeScript-black?style=for-the-badge&logoColor=white&logo=typescript&color=3178C6" alt="TypeScript" />
-    <img alt="Static Badge" src="https://img.shields.io/badge/Puter.js-181758?style=for-the-badge&logoColor=white">
-  </div>
+> An intelligent resume analysis tool powered by [Puter.js](https://puter.com) AI — analyzes your PDF resume against any job description and delivers detailed ATS scoring, tone feedback, and improvement tips in seconds.
 
-  <h3 align="center">AI Resume Analyzer</h3>
+![Tech Stack](https://img.shields.io/badge/React_Router-v7-blue?logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.8-blue?logo=typescript)
+![Tailwind](https://img.shields.io/badge/TailwindCSS-v4-38BDF8?logo=tailwindcss)
+![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite)
+![Puter](https://img.shields.io/badge/Puter.js-v2-orange)
+![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker)
 
-   <div align="center">
-     Build this project step by step with our detailed tutorial on <a href="https://www.youtube.com/watch?v=XUkNR-JfHwo" target="_blank"><b>JavaScript Mastery</b></a> YouTube. Join the JSM family!
-    </div>
-</div>
+---
 
-## 📋 <a name="table">Table of Contents</a>
+## 📋 Table of Contents
 
-1. ✨ [Introduction](#introduction)
-2. ⚙️ [Tech Stack](#tech-stack)
-3. 🔋 [Features](#features)
-4. 🤸 [Quick Start](#quick-start)
-5. 🔗 [Assets](#links)
-6. 🚀 [More](#more)
+1. [Project Overview](#-project-overview)
+2. [Prerequisites](#-prerequisites)
+3. [Installation Steps](#-installation-steps)
+4. [Environment Setup](#-environment-setup)
+5. [How to Run](#-how-to-run)
+6. [Folder Structure](#-folder-structure)
+7. [Troubleshooting](#-troubleshooting)
+8. [Notes & Configuration](#-notes--configuration)
 
-## 🚨 Tutorial
+---
 
-This repository contains the code corresponding to an in-depth tutorial available on our YouTube channel, <a href="https://www.youtube.com/@javascriptmastery/videos" target="_blank"><b>JavaScript Mastery</b></a>.
+## 🚀 Project Overview
 
-If you prefer visual learning, this is the perfect resource for you. Follow our tutorial to learn how to build projects like these step-by-step in a beginner-friendly manner!
+**AI Resume Analyzer** (codename: *Resumind*) is a full-stack web application built with:
 
-<a href="https://www.youtube.com/watch?v=iYOz165wGkQ" target="_blank"><img src="https://github.com/sujatagunale/EasyRead/assets/151519281/1736fca5-a031-4854-8c09-bc110e3bc16d" /></a>
+| Layer | Technology | Role |
+|---|---|---|
+| Framework | React Router v7 (SSR) | Routing, server rendering |
+| Language | TypeScript 5.8 | Type safety across the stack |
+| Styling | TailwindCSS v4 | Utility-first responsive design |
+| Build Tool | Vite 6 | Fast dev server & bundler |
+| AI / Storage | **Puter.js SDK** | Auth, file storage, AI inference (Claude 3.7 Sonnet), key-value DB |
+| PDF Parsing | pdfjs-dist | In-browser PDF → image conversion |
+| State | Zustand | Lightweight client state management |
 
-## <a name="introduction">✨ Introduction</a>
+### Key Features
 
-Build an AI-powered Resume Analyzer with React, React Router, and Puter.js! Implement seamless auth, upload and store resumes, and match candidates to jobs using smart AI evaluations. Get custom feedback and ATS scores tailored to each listing—all wrapped in a clean, reusable UI.
+- 📄 **PDF Resume Upload** — drag-and-drop or file picker
+- 🤖 **AI Analysis** — uses Claude 3.7 Sonnet via Puter.js for intelligent scoring
+- 📊 **ATS Score** — Applicant Tracking System compatibility rating
+- 🎯 **Category Scores** — Tone & Style, Content, Structure, Skills
+- 💡 **Improvement Tips** — actionable "good" and "improve" suggestions
+- ☁️ **Cloud Storage** — resumes and results stored in Puter cloud (per user)
+- 🔐 **Authentication** — via Puter OAuth (no passwords to manage)
 
-If you're getting started and need assistance or face any bugs, join our active Discord community with over **50k+** members. It's a place where people help each other out.
+---
 
-<a href="https://discord.com/invite/n6EdbFJ" target="_blank"><img src="https://github.com/sujatagunale/EasyRead/assets/151519281/618f4872-1e10-42da-8213-1d69e486d02e" /></a>
+## ✅ Prerequisites
 
-## <a name="tech-stack">⚙️ Tech Stack</a>
+Ensure the following are installed on your machine before cloning:
 
-- **[React](https://react.dev/)** is a popular open‑source JavaScript library for building user interfaces using reusable components and a virtual DOM, enabling efficient, dynamic single-page and native apps.
+| Tool | Minimum Version | Check |
+|---|---|---|
+| **Node.js** | `>= 20.x` (LTS) | `node --version` |
+| **npm** | `>= 10.x` | `npm --version` |
+| **Git** | Any recent version | `git --version` |
+| **Docker** *(optional)* | `>= 24.x` | `docker --version` |
 
-- **[React Router v7](https://reactrouter.com/)** is the go‑to routing library for React apps, offering nested routes, data loaders/actions, error boundaries, code splitting, and SSR support—all with a smooth upgrade path from v6.
+> **Internet access is required** — the app loads the Puter.js SDK from `https://js.puter.com/v2/` and uses Google Fonts. A working internet connection is needed for AI features and authentication.
 
-- **[Puter.com](https://jsm.dev/resumind-puter)** is an advanced, open-source internet operating system designed to be feature-rich, exceptionally fast, and highly extensible. Puter can be used as: A privacy-first personal cloud to keep all your files, apps, and games in one secure place, accessible from anywhere at any time.
+### Puter Account
 
-- **[Puter.js](https://jsm.dev/resumind-puterjs)** is a tiny client‑side SDK that adds serverless auth, storage, database, and AI (GPT, Claude, DALL·E, OCR…) straight into your browser app—no backend needed and costs borne by users.
+To use AI analysis and cloud storage features, users must have a free **Puter account**:
 
-- **[Tailwind CSS](https://tailwindcss.com/)** is a utility-first CSS framework that allows developers to design custom user interfaces by applying low-level utility classes directly in HTML, streamlining the design process.
+1. Visit [https://puter.com](https://puter.com)
+2. Click **Sign Up** — it's free
+3. No API keys or billing setup required
 
-- **[TypeScript](https://www.typescriptlang.org/)** is a superset of JavaScript that adds static typing, providing better tooling, code quality, and error detection for developers, making it ideal for building large-scale applications.
+---
 
-- **[Vite](https://vite.dev/)** is a fast build tool and dev server using native ES modules for instant startup, hot‑module replacement, and Rollup‑powered production builds—perfect for modern web development.
+## 🛠 Installation Steps
 
-- **[Zustand](https://github.com/pmndrs/zustand)** is a minimal, hook-based state management library for React. It lets you manage global state with zero boilerplate, no context providers, and excellent performance through selective state subscriptions.
-
-## <a name="features">🔋 Features</a>
-
-👉 **Easy & convenient auth**: Handle authentication entirely in the browser using Puter.js—no backend or setup required.
-
-👉 **Resume upload & storage**: Let users upload and store all their resumes in one place, safely and reliably.
-
-👉 **AI resume matching**: Provide a job listing and get an ATS score with custom feedback tailored to each resume.
-
-👉 **Reusable, modern UI**: Built with clean, consistent components for a great-looking and maintainable interface.
-
-👉 **Code Reusability**: Leverage reusable components and a modular codebase for efficient development.
-
-👉 **Cross-Device Compatibility**: Fully responsive design that works seamlessly across all devices.
-
-👉 **Modern UI/UX**: Clean, responsive design built with Tailwind CSS and shadcn/ui for a sleek user experience.
-
-And many more, including code architecture and reusability.
-
-## <a name="quick-start">🤸 Quick Start</a>
-
-Follow these steps to set up the project locally on your machine.
-
-**Prerequisites**
-
-Make sure you have the following installed on your machine:
-
-- [Git](https://git-scm.com/)
-- [Node.js](https://nodejs.org/en)
-- [npm](https://www.npmjs.com/) (Node Package Manager)
-
-**Cloning the Repository**
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/adrianhajdin/ai-resume-analyzer.git
+git clone <YOUR_REPOSITORY_URL>
 cd ai-resume-analyzer
 ```
 
-**Installation**
-
-Install the project dependencies using npm:
+### 2. Install Dependencies
 
 ```bash
 npm install
 ```
 
-**Running the Project**
+This installs all packages listed in `package.json` including React Router, TailwindCSS, Vite, pdfjs-dist, Zustand, and TypeScript tooling.
+
+### 3. (Optional) Configure Environment
+
+```bash
+cp .env.example .env
+```
+
+Edit `.env` if you need any optional settings (see [Environment Setup](#-environment-setup) below). This step is **not required** for the app to run with default settings.
+
+### 4. Generate TypeScript Types
+
+```bash
+npm run typecheck
+```
+
+This generates React Router type definitions in `.react-router/types/` and validates the TypeScript codebase.
+
+---
+
+## ⚙️ Environment Setup
+
+> **This project requires NO API keys by default.** All AI, storage, and authentication is handled by the Puter.js SDK via user OAuth login.
+
+Copy `.env.example` to `.env`:
+
+```bash
+cp .env.example .env
+```
+
+The following are **optional** configuration values:
+
+```env
+# Vite dev server port (default: 5173)
+PORT=5173
+
+# Environment mode
+NODE_ENV=development
+
+# Public base URL (for Docker/proxy setups)
+VITE_PUBLIC_BASE_URL=http://localhost:5173
+
+# Optional: Puter app name if deploying under a named Puter app
+PUTER_APP_NAME=YOUR_PUTER_APP_NAME
+```
+
+### If You Add a Custom AI Backend (Future Extension)
+
+If you later replace Puter.js AI with your own backend services, add these:
+
+```env
+OPENAI_API_KEY=YOUR_OPENAI_API_KEY
+ANTHROPIC_API_KEY=YOUR_ANTHROPIC_API_KEY
+DATABASE_URL=YOUR_DB_CONNECTION_STRING
+JWT_SECRET=YOUR_JWT_SECRET_KEY
+```
+
+> ⚠️ **Never commit real credentials.** The `.env` file is gitignored. Only `.env.example` (with placeholders) should be committed.
+
+---
+
+## ▶️ How to Run
+
+### Development Mode
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173) in your browser to view the project.
+The app will be available at: **http://localhost:5173**
 
-## <a name="links">🔗 Assets</a>
+Hot module replacement (HMR) is enabled — changes are reflected instantly.
 
-Assets and snippets used in the project can be found in the **[video kit](https://jsm.dev/resumind-kit)**.
+### Production Build
 
-<a href="https://jsm.dev/resumind-kit" target="_blank">
-  <img src="public/readme/videokit.webp" alt="Video Kit Banner">
-</a>
+```bash
+npm run build
+```
 
-## <a name="more">🚀 More</a>
+Built output is placed in `./build/`. Then start the production server:
 
-**Advance your skills with Next.js Pro Course**
+```bash
+npm run start
+```
 
-Enjoyed creating this project? Dive deeper into our PRO courses for a richer learning adventure. They're packed with
-detailed explanations, cool features, and exercises to boost your skills. Give it a go!
+The production server runs at: **http://localhost:3000** (served by `react-router-serve`)
 
-<a href="https://jsm.dev/resumind-courses" target="_blank">
-  <img src="public/readme/jsmpro.webp" alt="Project Banner">
-</a>
+### Type Checking
+
+```bash
+npm run typecheck
+```
+
+Runs React Router type generation followed by TypeScript compiler check.
+
+### Docker (Optional)
+
+Build the Docker image:
+
+```bash
+docker build -t ai-resume-analyzer .
+```
+
+Run the container:
+
+```bash
+docker run -p 3000:3000 ai-resume-analyzer
+```
+
+Access at: **http://localhost:3000**
+
+---
+
+## 📁 Folder Structure
+
+```
+ai-resume-analyzer/
+│
+├── app/                          # Main application source
+│   ├── app.css                   # Global styles (TailwindCSS + custom)
+│   ├── root.tsx                  # Root layout (loads Puter.js SDK via CDN)
+│   ├── routes.ts                 # Route configuration
+│   │
+│   ├── routes/                   # Page-level route components
+│   │   ├── home.tsx              # Landing/dashboard — lists analyzed resumes
+│   │   ├── auth.tsx              # Authentication page (Puter OAuth)
+│   │   ├── upload.tsx            # Resume upload + analysis trigger
+│   │   ├── resume.tsx            # Resume feedback detail view
+│   │   └── wipe.tsx              # Utility: clear all stored resumes (KV flush)
+│   │
+│   ├── components/               # Reusable UI components
+│   │   ├── Navbar.tsx            # Top navigation bar
+│   │   ├── FileUploader.tsx      # Drag-and-drop PDF file input
+│   │   ├── ResumeCard.tsx        # Card showing a resume summary
+│   │   ├── Details.tsx           # Detailed feedback accordion display
+│   │   ├── ATS.tsx               # ATS score section
+│   │   ├── Accordion.tsx         # Collapsible section wrapper
+│   │   ├── Summary.tsx           # Overall summary panel
+│   │   ├── ScoreBadge.tsx        # Score badge UI element
+│   │   ├── ScoreCircle.tsx       # Circular score indicator
+│   │   └── ScoreGauge.tsx        # Gauge-style score visualization
+│   │
+│   └── lib/                      # Utility / service libraries
+│       ├── puter.ts              # Puter.js Zustand store (auth, fs, ai, kv)
+│       ├── pdf2img.ts            # PDF → image conversion using pdfjs-dist
+│       └── utils.ts              # Shared utilities (UUID generator, etc.)
+│
+├── constants/
+│   └── index.ts                  # Sample resume data + AI prompt templates
+│
+├── types/
+│   ├── index.d.ts                # Global TypeScript interfaces (Resume, Feedback)
+│   └── puter.d.ts                # Puter platform type declarations
+│
+├── public/                       # Static assets (images, SVGs, GIFs, PDFs)
+│   ├── images/                   # Background images, resume thumbnails
+│   └── resumes/                  # Sample resume PDFs
+│
+├── .react-router/                # Auto-generated React Router type files (gitignored)
+├── Dockerfile                    # Multi-stage Docker build (Node 20 Alpine)
+├── .dockerignore                 # Docker ignore rules
+├── .gitignore                    # Git ignore rules
+├── .env.example                  # Environment variable template
+├── package.json                  # Dependencies and npm scripts
+├── tsconfig.json                 # TypeScript configuration
+├── vite.config.ts                # Vite + TailwindCSS + React Router config
+└── react-router.config.ts        # React Router SSR configuration
+```
+
+---
+
+## 🔧 Troubleshooting
+
+### ❌ `npm install` fails
+
+**Cause:** Incompatible Node.js version.
+
+**Fix:** Ensure you are using Node.js **v20 or higher**:
+```bash
+node --version   # should be >= 20.x
+```
+Use [nvm](https://github.com/nvm-sh/nvm) (Mac/Linux) or [nvm-windows](https://github.com/coreybutler/nvm-windows) to switch versions:
+```bash
+nvm install 20
+nvm use 20
+```
+
+---
+
+### ❌ `npm run typecheck` fails with "Cannot find module '.react-router/types/...'"
+
+**Cause:** React Router types haven't been generated yet.
+
+**Fix:** Run type generation explicitly first:
+```bash
+npx react-router typegen
+npm run typecheck
+```
+
+---
+
+### ❌ Puter.js not loading / "Puter.js not available" error
+
+**Cause:** The Puter SDK is loaded from CDN at runtime. It may fail due to:
+- No internet connection
+- Ad-blocker or browser extension blocking `js.puter.com`
+- Slow network causing a timeout (10-second threshold)
+
+**Fix:**
+- Check your internet connection
+- Disable ad-blockers for `localhost`
+- Check browser console for network errors
+- Refresh the page
+
+---
+
+### ❌ "Sign in" button does nothing
+
+**Cause:** Puter OAuth popup was blocked by the browser.
+
+**Fix:** Allow popups for `localhost` in your browser settings and try again.
+
+---
+
+### ❌ Resume upload fails or AI analysis returns an error
+
+**Cause:** You may not be signed in to Puter, or the Puter service is unavailable.
+
+**Fix:**
+1. Ensure you are signed in via the `/auth` page
+2. Check your Puter account at [https://puter.com](https://puter.com)
+3. Verify your Puter storage quota has not been exceeded
+
+---
+
+### ❌ PDF conversion fails (blank image)
+
+**Cause:** `pdfjs-dist` requires a worker script that must be accessible.
+
+**Fix:** Ensure the `public/` assets are being served correctly by Vite. If deploying, confirm the build includes all static files.
+
+---
+
+### ❌ Docker container exits immediately
+
+**Cause:** Missing build output or wrong entrypoint.
+
+**Fix:**
+```bash
+# Build before running
+docker build -t ai-resume-analyzer .
+docker run -p 3000:3000 ai-resume-analyzer
+```
+If the issue persists, check the container logs:
+```bash
+docker logs <container-id>
+```
+
+---
+
+### ❌ Port 5173 or 3000 already in use
+
+**Fix:** Kill the process using the port:
+```bash
+# Windows
+netstat -ano | findstr :5173
+taskkill /PID <PID> /F
+
+# Mac/Linux
+lsof -i :5173
+kill -9 <PID>
+```
+Or change the port in `.env`:
+```env
+PORT=5174
+```
+
+---
+
+## 📝 Notes & Configuration
+
+### Where User Configuration Is Required
+
+| Item | Location | Action Required |
+|---|---|---|
+| Puter Account | [puter.com](https://puter.com) | Create a free account to use AI & storage |
+| App port | `.env` → `PORT` | Change if 5173 is taken |
+| Base URL | `.env` → `VITE_PUBLIC_BASE_URL` | Set for production/Docker deployments |
+| Puter App Name | `.env` → `PUTER_APP_NAME` | Set if deploying as a named Puter app |
+| Custom AI backend | `.env` | Add `OPENAI_API_KEY` etc. if extending |
+
+### AI Model in Use
+
+The app calls `claude-3-7-sonnet` via Puter's AI gateway:
+
+```ts
+// app/lib/puter.ts
+return puter.ai.chat([...], { model: "claude-3-7-sonnet" });
+```
+
+To switch AI models, update the `model` parameter in `app/lib/puter.ts` → `feedback()` function. Available models depend on your Puter plan.
+
+### Resetting All Stored Resumes
+
+Navigate to `/wipe` in the browser while logged in. This flushes all resume data stored in Puter's key-value store for your account.
+
+### Sample Data
+
+`constants/index.ts` contains 6 sample resumes with dummy feedback data used for UI development. These are displayed on the home page if no real resumes exist yet.
+
+### SSR Mode
+
+The app runs in **SSR (Server-Side Rendering) mode** by default (`react-router.config.ts`). If you need a pure SPA (static export), set `ssr: false` in `react-router.config.ts`.
+
+---
+
+## 📄 License
+
+This project is private. All rights reserved.
+
+---
+
+> Built with ❤️ using React Router v7, TailwindCSS v4, Puter.js, and TypeScript.
